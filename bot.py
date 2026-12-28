@@ -49,7 +49,9 @@ COINS = ("BTC", "ETH")
 SHORT_FUNDING_MIN = 0.00003    # >= +0.003%/h (~2.4x baseline): shorts paid
 LONG_FUNDING_MAX = 0.0         # any negative funding: longs paid
 MAX_GROSS_FRAC = 0.03          # 3% of equity total across both coins
-MAX_STEP_FRAC = 0.005          # one order moves at most 0.5% of equity
+MAX_STEP_FRAC = 0.0025         # one order moves at most 0.25% of equity,
+                               # so reaching the 3% gross cap takes 12
+                               # tranche fills (>=10 race minimum)
 MIN_ORDER_USD = 200.0          # ignore dust adjustments below this
 DD_HALT_FRAC = 0.015           # flatten + halt at -1.5% from peak equity
 QTY_DECIMALS = {"BTC": 4, "ETH": 3}  # 2dp would round a BTC tranche to zero
