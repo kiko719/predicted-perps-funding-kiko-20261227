@@ -31,10 +31,12 @@ check("-30% shock on full book <= 0.9% equity",
 # Tranche staging: one order moves at most 0.5% of equity, so reaching
 # a full per-coin target takes several fills (>=10 across the race).
 step = tranche_step(0.0, -1500.0, EQUITY)
-check("tranche step capped at 0.5% equity", step == -500.0)
+check("tranche step capped at 0.25% equity", step == -250.0)
+check("full gross cap needs >=10 tranche fills",
+      (0.03 * EQUITY) / abs(step) >= 10)
 check("dust adjustment skipped", tranche_step(-1490.0, -1500.0, EQUITY) == 0.0)
 check("final tranche reaches target",
-      tranche_step(-1200.0, -1500.0, EQUITY) == -300.0)
+      tranche_step(-1400.0, -1500.0, EQUITY) == -100.0)
 
 # Drawdown guard.
 check("DD halt at -1.5% from peak", drawdown_halt(98_500.0, 100_000.0))
