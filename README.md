@@ -10,7 +10,7 @@ funding rate — small short when funding is well above baseline (shorts
 are paid), small long when funding is negative (longs are paid), flat
 in between so it never pays carry to hold. Gross target is capped at
 3% of equity across BTC+ETH perpetuals, adjustments are staged in
-tranches of at most 0.5% of equity, and a 1.5% drawdown from peak
+tranches of at most 0.25% of equity, and a 1.5% drawdown from peak
 equity flattens and halts. Sized for MPPM(gamma=10): steady and small
 beats large and swingy. Every race order is tagged
 `mf1.<commit8>.<n>`; only crypto perpetuals are traded, never spot.
